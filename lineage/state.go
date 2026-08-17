@@ -84,6 +84,9 @@ func applyEntry(state *model.State, e store.LogEntry) error {
 	default:
 		return fmt.Errorf("未知操作类型: %s", e.Op)
 	}
+	if e.Node != nil {
+		state.ObserveCreatedSequence(e.Seq)
+	}
 	return nil
 }
 
