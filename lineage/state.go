@@ -84,11 +84,6 @@ func applyEntry(state *model.State, e store.LogEntry) error {
 	default:
 		return fmt.Errorf("未知操作类型: %s", e.Op)
 	}
-	// Node creation increments NextID before the live entry is applied. Replay
-	// must reconstruct the same counter so writes after reopen cannot reuse IDs.
-	if e.Node != nil && e.Seq >= state.NextID {
-		state.NextID = e.Seq + 1
-	}
 	return nil
 }
 
