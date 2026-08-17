@@ -13,15 +13,9 @@ type Service struct {
 }
 
 func NewLineageService(st store.Store) (*Service, error) {
-	entries, err := st.LoadLogs()
+	state, err := rebuildStateFromLogs(st)
 	if err != nil {
 		return nil, err
-	}
-	state := model.NewState()
-	for _, e := range entries {
-		if err := applyEntry(state, e); err != nil {
-			return nil, err
-		}
 	}
 	return &Service{state: state, store: st}, nil
 }

@@ -46,15 +46,9 @@ func (s *Service) RegisterSourceFragment(datasetID string, data []byte, metadata
 }
 
 func (s *Service) recoverFromLogs() {
-	entries, err := s.store.LoadLogs()
+	state, err := rebuildStateFromLogs(s.store)
 	if err != nil {
 		panic(err)
-	}
-	state := model.NewState()
-	for _, e := range entries {
-		if err := applyEntry(state, e); err != nil {
-			panic(err)
-		}
 	}
 	s.state = state
 }
